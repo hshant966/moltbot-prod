@@ -22,17 +22,17 @@ cat > /root/.openclaw/openclaw.json <<INNEREOF
             "id": "$MODEL",
             "name": "$MODEL",
             "contextWindow": 128000
-          }
+          },
         ]
-      }
-    }
+      },
+    },
   },
   "agents": {
     "defaults": {
       "model": {
         "primary": "nvidia/$MODEL"
-      }
-    }
+      },
+    },
   },
   "channels": {
     "telegram": {
@@ -40,7 +40,7 @@ cat > /root/.openclaw/openclaw.json <<INNEREOF
       "botToken": "$TELEGRAM_BOT_TOKEN",
       "dmPolicy": "allowlist",
       "allowFrom": [$TELEGRAM_ALLOWED_USER_IDS]
-    }
+    },
   },
   "gateway": {
     "mode": "local",
@@ -54,7 +54,7 @@ cat > /root/.openclaw/openclaw.json <<INNEREOF
     "controlUi": {
       "allowInsecureAuth": true,
       "dangerouslyDisableDeviceAuth": true
-    }
+    },
   }
 }
 INNEREOF
