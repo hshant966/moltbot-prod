@@ -9,6 +9,8 @@ python3 /app/sync.py restore
 
 CLEAN_BASE=$(echo "$OPENAI_API_BASE" | sed "s|/chat/completions||g" | sed "s|/v1/|/v1|g" | sed "s|/v1$|/v1|g")
 
+export OPENCLAW_GATEWAY_TOKEN="$OPENCLAW_GATEWAY_TOKEN"
+
 cat > /root/.openclaw/openclaw.json <<INNEREOF
 {
   "models": {
@@ -39,6 +41,10 @@ cat > /root/.openclaw/openclaw.json <<INNEREOF
     }
   },
   "gateway": {
+    "bind": "lan",
+    "controlUi": {
+      "allowInsecureAuth": true
+    },
     "mode": "local",
     "bind": "lan",
     "port": $PORT,
