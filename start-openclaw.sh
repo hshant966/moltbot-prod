@@ -9,8 +9,6 @@ python3 /app/sync.py restore
 
 CLEAN_BASE=$(echo "$OPENAI_API_BASE" | sed "s|/chat/completions||g" | sed "s|/v1/|/v1|g" | sed "s|/v1$|/v1|g")
 
-export OPENCLAW_GATEWAY_TOKEN="$OPENCLAW_GATEWAY_TOKEN"
-
 cat > /root/.openclaw/openclaw.json <<INNEREOF
 {
   "models": {
@@ -20,16 +18,22 @@ cat > /root/.openclaw/openclaw.json <<INNEREOF
         "apiKey": "$OPENAI_API_KEY",
         "api": "openai-completions",
         "models": [
-          { "id": "$MODEL", "name": "$MODEL", "contextWindow": 128000 }
+          {
+            "id": "$MODEL",
+            "name": "$MODEL",
+            "contextWindow": 128000
+          }
         ]
       }
     }
+  },
   "agents": {
     "defaults": {
       "model": {
         "primary": "nvidia/$MODEL"
       }
     }
+  },
   "channels": {
     "telegram": {
       "enabled": true,
@@ -37,12 +41,19 @@ cat > /root/.openclaw/openclaw.json <<INNEREOF
       "dmPolicy": "allowlist",
       "allowFrom": [$TELEGRAM_ALLOWED_USER_IDS]
     }
+  },
+  "gateway": {
     "mode": "local",
+    "bind": "lan",
     "port": $PORT,
     "trustedProxies": ["0.0.0.0/0"],
     "auth": {
       "mode": "token",
       "token": "$OPENCLAW_GATEWAY_PASSWORD"
+    },
+    "controlUi": {
+      "allowInsecureAuth": true,
+      "dangerouslyDisableDeviceAuth": true
     }
   }
 }
