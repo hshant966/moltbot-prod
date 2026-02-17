@@ -24,14 +24,12 @@ cat > /root/.openclaw/openclaw.json <<INNEREOF
         ]
       }
     }
-  },
   "agents": {
     "defaults": {
       "model": {
         "primary": "nvidia/$MODEL"
       }
     }
-  },
   "channels": {
     "telegram": {
       "enabled": true,
@@ -39,27 +37,12 @@ cat > /root/.openclaw/openclaw.json <<INNEREOF
       "dmPolicy": "allowlist",
       "allowFrom": [$TELEGRAM_ALLOWED_USER_IDS]
     }
-  },
-  "gateway": {
-    "bind": "lan",
-    "controlUi": {
-      "allowInsecureAuth": true
-    },
     "mode": "local",
-    "bind": "lan",
-    "controlUi": {
-      "allowInsecureAuth": true,
-      "dangerouslyDisableDeviceAuth": true
-    },
-    "bind": "lan",
     "port": $PORT,
     "trustedProxies": ["0.0.0.0/0"],
     "auth": {
       "mode": "token",
       "token": "$OPENCLAW_GATEWAY_PASSWORD"
-    },
-    "controlUi": {
-      "allowInsecureAuth": true
     }
   }
 }
