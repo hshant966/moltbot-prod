@@ -22,3 +22,4 @@ ENV PORT=7860 \
 
 EXPOSE 7860
 CMD ["./start-openclaw.sh"]
+ENV PORT 7860
