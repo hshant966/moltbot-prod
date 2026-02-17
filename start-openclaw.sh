@@ -47,6 +47,11 @@ cat > /root/.openclaw/openclaw.json <<INNEREOF
     },
     "mode": "local",
     "bind": "lan",
+    "controlUi": {
+      "allowInsecureAuth": true,
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "bind": "lan",
     "port": $PORT,
     "trustedProxies": ["0.0.0.0/0"],
     "auth": {
